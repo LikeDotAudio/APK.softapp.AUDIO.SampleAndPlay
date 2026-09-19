@@ -1,0 +1,6 @@
+{
+  "name": "Sample And Play",
+  "icon": "\ud83d\udd17",
+  "description": "Alias launching AUDIO.Sampler",
+  "app": "index.html"
+}
