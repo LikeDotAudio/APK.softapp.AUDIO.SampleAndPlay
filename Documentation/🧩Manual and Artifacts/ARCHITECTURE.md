@@ -17,7 +17,7 @@ Storage-Portal at :8080. The browser lands on `/APK:Softapps/AUDIO/AUDIO.Sampler
 
 | Part | File | What it holds |
 | :-- | :-- | :-- |
-| Manifest | `display.json` | Name "Sample And Play", a link icon, the description, and an inert `app`. |
+| Manifest | `display.json` | Name "Sample And Play", a link icon, the description, and `app`, the portal path to its `index.html`. |
 | Redirect | `index.html` | A `meta refresh` to `../AUDIO.Sampler/index.html` and a "Redirecting to application..." line. |
 
 ## Data flow

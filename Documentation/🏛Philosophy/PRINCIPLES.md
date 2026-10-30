@@ -26,9 +26,9 @@ in the launcher still opens the sampler.
   `PODS/POD.THIN/OS/Window Manager/launch-app/launch-app.js:16`); HARDWARE.Bluetooth does this.
   This folder instead opens an iframe on a page that immediately navigates away.
 - **Its manifest is thin.** `display.json` has no `id`, `group`, `subGroup` or `stage`, so the
-  catalogue files it with stage `null`. The `app` key (`display.json:5`) is inert for a folder
-  under Softapps (`server.py:2757`); the catalogue finds the page through its `index.html`
-  (`server.py:3815`).
+  catalogue files it with stage `null`. The `app` key (`display.json:5`) is the portal path
+  `APK:Softapps/AUDIO/AUDIO.SampleAndPlay/index.html`, which `place_app` carries a portal-path `app` (`APK:...`) onto the node and the Launch Pad frames it (`OS.projectAppUrl`); it is the
+  same page the catalogue finds through its `index.html` marker.
 - **It does not work from its own repository.** Cloned on its own, the redirect target
   `../AUDIO.Sampler/index.html` is absent; the alias only resolves inside the APK.audio tree.
 - **The sampler is listed twice.** AUDIO.Sampler has its own launcher entry ("Sampler"), so the
