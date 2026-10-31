@@ -1,30 +1,46 @@
-# AUDIO.SampleAndPlay architecture
+# Architecture — AUDIO.SampleAndPlay
+
+How to use this entry, and how it works.
 
 ## Using it
+* **Open it**: the Launch Pad tile *Sample And Play*. It opens AUDIO.Sampler (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html`) in a window.
+* **To change the tile**: edit `display.json`, then regenerate the snapshot
+  (`python3 PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py`).
+* **To change the sampler itself**: work in AUDIO.Sampler and run its `./build.sh`.
 
-The OS launcher finds the folder through WEB.OsApi's `project_apps()`. The folder's `display.json`
-gives the name, icon and description; the folder has no `entry` or `tech`, so the catalogue finds
-`index.html` by its marker list (`PODS/POD.THIN/WEB.OsApi/SRC/server.py:3815`) and files it as a
-`web` project app at `/repo/PODS/POD.THIN/Softapps/AUDIO/AUDIO.SampleAndPlay/index.html`. Opening
-it mounts that URL in an iframe
-(`PODS/POD.THIN/OS/Apps/Project/mount-project-app/mount-project-app.js:15`), and the page redirects
-the iframe to the sampler.
+## What is in this repository
 
-On its own: browse to `/APK:Softapps/AUDIO/AUDIO.SampleAndPlay/index.html` on web-static or on the
-Storage-Portal at :8080. The browser lands on `/APK:Softapps/AUDIO/AUDIO.Sampler/index.html`.
+| File | What it is | Read by |
+|---|---|---|
+| `display.json` | `name`, `icon`, `description`, and `app` — the Sampler's page as a portal path | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py` |
+| `README.md` | The front door | people |
+| `Documentation/` | This wiki | — |
 
-## Parts
+There is no page. `walk_project()` finds no `index.html`, takes the folder's own `display.json` as declared, and ends the
+chain there as a `folder` tile; `place_app()` copies the portal-path `app` onto it, and
+`OS.mountProjectApp` frames `OS.projectAppUrl(app)` — the Sampler page — instead of showing a folder.
+Every key in `display.json` is one the walker reads; the inert `id`, `kind`, `class`, `autostart`, `entry`, `tech` and
+`topic` keys were dropped on 2026-10-30.
 
-| Part | File | What it holds |
-| :-- | :-- | :-- |
-| Manifest | `display.json` | Name "Sample And Play", a link icon, the description, and `app`, the portal path to its `index.html`. |
-| Redirect | `index.html` | A `meta refresh` to `../AUDIO.Sampler/index.html` and a "Redirecting to application..." line. |
+## Check it
+Run the walker over the tree and look at this tile (from the monorepo root):
 
-## Data flow
+```sh
+python3 - <<'EOF'
+import importlib.util, sys
+p = 'PODS/POD.THIN/WEB.OsApi/SRC/server.py'; sys.path.insert(0, 'PODS/POD.THIN/WEB.OsApi/SRC')
+s = importlib.util.spec_from_file_location('s', p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+def walk(n):
+    if n.get('path', '').endswith('/AUDIO.SampleAndPlay'): print(n)
+    for c in n.get('children', []): walk(c)
+for root in m.project_apps()['roots']: walk(root)
+EOF
+```
 
-1. **Read.** The launcher reads `display.json` for name, icon and description.
-2. **Open.** The iframe loads `index.html`.
-3. **Redirect.** The `meta refresh` with a delay of 0 navigates the same frame to
-   `../AUDIO.Sampler/index.html`.
-4. **Everything else** — samples, pads, sequencer, bus traffic on `APK.audio/Gui/DrumKit/<pad>/sample`
-   — belongs to AUDIO.Sampler. This folder reads, computes and publishes nothing.
+It must print one node with `"tech": "folder"` and `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"`, and
+`PODS/POD.THIN/Softapps/AUDIO/AUDIO.Sampler/index.html` must exist.
+
+## History that explains the shape
+* PLAN-3324.01 (2026-09-26) removed the `src/` copies of Sampler components that once sat here: a copy nothing loads drifts.
+* 2026-10-30 (architecture audit): the placeholder `index.html` went — it was a dead end with its own palette copy and a
+  sibling-path link. It is at commit `900af83`.

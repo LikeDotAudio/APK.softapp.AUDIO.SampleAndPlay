@@ -1,6 +1,6 @@
 {
   "name": "Sample And Play",
-  "icon": "\ud83d\udd17",
-  "description": "Alias launching AUDIO.Sampler",
-  "app": "APK:Softapps/AUDIO/AUDIO.SampleAndPlay/index.html"
+  "icon": "🔗",
+  "description": "ALIAS — a second Launch Pad name for AUDIO.Sampler. This tile opens the Sampler page itself; nothing is built in this repo.",
+  "app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"
 }

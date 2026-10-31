@@ -1,22 +1,21 @@
-# AUDIO.SampleAndPlay delivery
+# Delivery — AUDIO.SampleAndPlay
 
-AUDIO.SampleAndPlay is two static files. It is served as it sits in the tree.
+How it is built, tested and shipped, and where it lands.
 
-- **Repository:** https://github.com/LikeDotAudio/APK.softapp.AUDIO.SampleAndPlay (private), a
-  submodule of the APK.audio monorepo at `PODS/POD.THIN/Softapps/AUDIO/AUDIO.SampleAndPlay`.
-- **Build:** none.
-- **Depends on:** AUDIO.Sampler at `PODS/POD.THIN/Softapps/AUDIO/AUDIO.Sampler`, which must be
-  checked out beside it. Delivering this repository alone delivers a redirect to nothing.
-- **Images:** `PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile` copies the whole
-  `PODS/POD.THIN/Softapps` tree to `/srv/www/Softapps` and links it as `/srv/www/APK:Softapps`.
-  That image (web-static) is the only one that carries Softapps. Since PLAN-3421.01 the
-  Storage-Portal image built by `PODS/POD.database/DATABASE.server.SQL/Docker/Dockerfile` keeps an
-  empty `Softapps/` placeholder and its `nginx.conf` proxies `/APK:Softapps/` and `/Softapps/` to
-  web-static.
-- **Where it lands:** `/APK:Softapps/AUDIO/AUDIO.SampleAndPlay/index.html` on web-static, and the
-  same path on the Storage-Portal at :8080 through the proxy. No container, port, volume or config
-  file of its own.
-- **After an edit:** run `up-stack.sh WEB.Frontend-Assets`
-  (`PODS/POD.manager/MANAGER.Docktor/K8/up-stack.sh`). Rebuilding `DATABASE.server.SQL` is no
-  longer needed for Softapps, since that image proxies them. Then commit in this repository and bump
-  the submodule pointer in APK.audio.
+| Step | What happens | Automated? |
+|---|---|---|
+| Build | Nothing to build: `display.json` is read as it is. | n/a |
+| Test | Nothing executable. The tile is checked by running the walker (ARCHITECTURE.md, "Check it"); the Sampler's own tests are in `AUDIO.Sampler/test/` (`npm test` there). | by hand |
+| Commit / push | Its own git repo (`origin` `https://github.com/LikeDotAudio/APK.softapp.AUDIO.SampleAndPlay.git`), a submodule of APK.audio at `PODS/POD.THIN/Softapps/AUDIO/AUDIO.SampleAndPlay`. `.apk.scripts/deploy_all.py` at the monorepo root pushes every submodule and bumps the pointers. | by hand (operator runs the script) |
+| Site | The monorepo's deploy (`PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/deploy.py`) uploads the whole `PODS/POD.THIN/Softapps` tree to `APK:Softapps/`. | on push |
+| Bench image | `PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile` copies `PODS/POD.THIN/Softapps` into `/srv/www/Softapps`; Storage-Portal (:8080) proxies `/APK:Softapps/` to it (PLAN-3421.01). Rebuild with `up-stack.sh WEB.Frontend-Assets`. | no |
+| Menu | `WEB.OsApi` walks the checkout into `OS/system/project-apps.json` (`build_os_manifests.py` writes the static snapshot). | when the OsApi rewalks |
+
+**Part of**: the APK:OS Launch Pad — this tile opens AUDIO.Sampler (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html`).
+
+## Delivered from the 2026-10-30 audit
+- **The tile is a pointer into AUDIO.Sampler** — `index.html` removed (it was a meta-refresh to `../AUDIO.Sampler/index.html`; recoverable at `900af83`); `display.json` now says `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"`, which `place_app()` carries and the Launch Pad frames (`OS.projectAppUrl`) — the AUDIO.reader pointer form; the walker convention for OS windows (`launcher` / `route`) does not apply because the Sampler has no OS window. Part of the APK:OS Launch Pad. Verified by running WEB.OsApi's `project_apps()`: the tile is a `folder` node with that `app`, and `AUDIO.Sampler/index.html` exists.
+- **Kept by design: two tiles, one app** — this tile keeps the name "Sample And Play" on the Launch Pad and opens the one Sampler page; nothing is copied (PRINCIPLES).
+- **Smoke checks the wrong end — superseded** — there is no redirect page left to check; the tile frames `AUDIO.Sampler/index.html` directly, which the Sampler's own smoke checks for HTTP 200, and the walker check (ARCHITECTURE "Check it") requires the target to exist.
+
+**Outside this repo (handed off to the root repo):** the legacy `PODS/POD.THIN/Softapps/SOFTAPPS.Launcher/index.html` card still links `../AUDIO/AUDIO.SampleAndPlay/index.html`, which no longer exists; it should link `../AUDIO/AUDIO.Sampler/index.html`.

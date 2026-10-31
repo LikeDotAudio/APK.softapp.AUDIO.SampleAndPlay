@@ -1,36 +1,23 @@
-# AUDIO.SampleAndPlay principles
+# Principles — AUDIO.SampleAndPlay
 
-AUDIO.SampleAndPlay is not an application. It is a second launcher entry, "Sample And Play", for
-the sampler that lives next to it at `PODS/POD.THIN/Softapps/AUDIO/AUDIO.Sampler` (its own
-repository, https://github.com/LikeDotAudio/APK.softapp.AUDIO.Sampler). Its page does one thing:
-it sends the browser to `../AUDIO.Sampler/index.html`. It exists so that the name people look for
-in the launcher still opens the sampler.
+The ecosystem's rules are in the monorepo's
+[`Documentation/🏛Philosophy/Soft Apps/readme.Soft Apps.md`](https://github.com/LikeDotAudio/APK.audio/blob/main/Documentation/%F0%9F%8F%9BPhilosophy/Soft%20Apps/readme.Soft%20Apps.md); this page
+says which of them this repository keeps, and where.
 
-## The rules it keeps
+## Kept
 
-1. **An alias holds no copy of what it points at.** The folder carries a nine-line redirect
-   (`index.html:4`, a zero-second `meta refresh`) and nothing of the sampler itself, so the alias
-   cannot drift from the target.
-2. **The target is a sibling path, not an address.** `../AUDIO.Sampler/index.html` resolves the
-   same way under `/APK:Softapps/AUDIO/`, under the launcher's `/repo/PODS/POD.THIN/Softapps/AUDIO/`
-   and from a checkout. The target exists today
-   (`PODS/POD.THIN/Softapps/AUDIO/AUDIO.Sampler/index.html`).
-3. **It says what it is.** The manifest description is "Alias launching AUDIO.Sampler"
-   (`display.json:4`).
+1. **One source, no copies.** The sampler is kept once, in AUDIO.Sampler. This repository carries no code, no page and
+   no palette. — the tree: `display.json`, `README.md`, `Documentation/`.
+2. **A folder declares itself** (Soft Apps law 1). `display.json` is the whole registration; no OS code changes to add,
+   move or remove the tile. — `walk_project()` / `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py`.
+3. **An address, not a file path into another repo.** The tile names the Sampler by its portal address
+   (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html`), the same string the Sampler's own `display.json` publishes, not by `../AUDIO.Sampler/`.
+4. **Configuration is only what is read.** Every key in `display.json` is one the walker reads.
+5. **Claims nothing.** No script, bus client, port or config, so it cannot break the bus or the desktop.
 
-## Where it breaks them
+## Kept by design
 
-- **It does not use the OS's own pointer convention.** A softapp that only points somewhere is
-  meant to say so with a `"route"` in `display.json`, which the Launch Pad follows without loading a
-  page (`PODS/POD.THIN/WEB.OsApi/SRC/server.py:3804`,
-  `PODS/POD.THIN/OS/Window Manager/launch-app/launch-app.js:16`); HARDWARE.Bluetooth does this.
-  This folder instead opens an iframe on a page that immediately navigates away.
-- **Its manifest is thin.** `display.json` has no `id`, `group`, `subGroup` or `stage`, so the
-  catalogue files it with stage `null`. The `app` key (`display.json:5`) is the portal path
-  `APK:Softapps/AUDIO/AUDIO.SampleAndPlay/index.html`, which `place_app` carries a portal-path `app` (`APK:...`) onto the node and the Launch Pad frames it (`OS.projectAppUrl`); it is the
-  same page the catalogue finds through its `index.html` marker.
-- **It does not work from its own repository.** Cloned on its own, the redirect target
-  `../AUDIO.Sampler/index.html` is absent; the alias only resolves inside the APK.audio tree.
-- **The sampler is listed twice.** AUDIO.Sampler has its own launcher entry ("Sampler"), so the
-  launcher shows two tiles that open the same page under different names. The redirect's title
-  (`index.html:5`) says "SAMPLE and PLAY", a third spelling.
+* **Two tiles, one app.** The Launch Pad lists this tile under the name people look for ("Sample And Play") as well as the
+  Sampler's own tile. The OS keeps launcher places for the same reason (`CAPTURE.Extractor`, `HARDWARE.BareMetal`). Both tiles open the one
+  Sampler page, so the duplicate is a name, not a copy that can drift.
+Measured against the code on 2026-10-30.
