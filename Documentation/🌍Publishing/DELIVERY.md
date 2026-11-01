@@ -19,3 +19,6 @@ How it is built, tested and shipped, and where it lands.
 - **Smoke checks the wrong end — superseded** — there is no redirect page left to check; the tile frames `AUDIO.Sampler/index.html` directly, which the Sampler's own smoke checks for HTTP 200, and the walker check (ARCHITECTURE "Check it") requires the target to exist.
 
 **Outside this repo (handed off to the root repo):** the legacy `PODS/POD.THIN/Softapps/SOFTAPPS.Launcher/index.html` card still links `../AUDIO/AUDIO.SampleAndPlay/index.html`, which no longer exists; it should link `../AUDIO/AUDIO.Sampler/index.html`.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
