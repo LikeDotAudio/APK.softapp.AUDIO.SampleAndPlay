@@ -20,5 +20,11 @@ How it is built, tested and shipped, and where it lands.
 
 **Outside this repo (handed off to the root repo):** the legacy `PODS/POD.THIN/Softapps/SOFTAPPS.Launcher/index.html` card still links `../AUDIO/AUDIO.SampleAndPlay/index.html`, which no longer exists; it should link `../AUDIO/AUDIO.Sampler/index.html`.
 
+## Delivered 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- wiki: lanes, README and smoke result refreshed (wiki.py + smoke.py) (`eca1e23`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
