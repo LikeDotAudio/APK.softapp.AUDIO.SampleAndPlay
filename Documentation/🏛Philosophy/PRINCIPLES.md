@@ -9,7 +9,7 @@ says which of them this repository keeps, and where.
 1. **One source, no copies.** The sampler is kept once, in AUDIO.Sampler. This repository carries no code, no page and
    no palette. — the tree: `display.json`, `README.md`, `Documentation/`.
 2. **A folder declares itself** (Soft Apps law 1). `display.json` is the whole registration; no OS code changes to add,
-   move or remove the tile. — `walk_project()` / `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py`.
+   move or remove the tile. — `walk_project()` / `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`.
 3. **An address, not a file path into another repo.** The tile names the Sampler by its portal address
    (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html`), the same string the Sampler's own `display.json` publishes, not by `../AUDIO.Sampler/`.
 4. **Configuration is only what is read.** Every key in `display.json` is one the walker reads.
@@ -20,4 +20,4 @@ says which of them this repository keeps, and where.
 * **Two tiles, one app.** The Launch Pad lists this tile under the name people look for ("Sample And Play") as well as the
   Sampler's own tile. The OS keeps launcher places for the same reason (`CAPTURE.Extractor`, `HARDWARE.BareMetal`). Both tiles open the one
   Sampler page, so the duplicate is a name, not a copy that can drift.
-Measured against the code on 2026-10-30.
+Measured against the code on 2026-12-24.

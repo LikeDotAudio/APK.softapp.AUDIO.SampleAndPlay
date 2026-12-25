@@ -9,5 +9,6 @@ How to use it and how it is built.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — AUDIO.SampleAndPlay |
 | [INTERFACES.md](INTERFACES.md) | APK.softapp.AUDIO.SampleAndPlay — interfaces and deployment |
+| [MANUAL.md](MANUAL.md) | Manual — Sample And Play |
 | [SMOKE.md](SMOKE.md) | Smoke test — AUDIO.SampleAndPlay |
 <!-- /wiki:index -->
